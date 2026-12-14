@@ -92,7 +92,7 @@ function options(selector,key,list){
   b.onclick=()=>{
    if(key==='Segmento'){
     if(choices[key]!==value)delete choices['Série'];
-    options('#grades','Série',value==='Educação Infantil'?['Maternal','Pré I','Pré II']:Array.from({length:9},(_,i)=>(i+1)+'º ano'));
+    options('#grades','Série',value==='Educação Infantil'?['Maternal','Maternal II','Pré I','Pré II']:Array.from({length:9},(_,i)=>(i+1)+'º ano'));
    }
    choices[key]=value;
    for(const item of box.children)item.setAttribute('aria-pressed',item===b);

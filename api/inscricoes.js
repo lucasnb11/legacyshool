@@ -19,7 +19,7 @@ function registration(body) {
  data.WhatsApp=phone.slice(-11);
  if (!['Manhã','Tarde','Sem preferência'].includes(data.Turno)) return;
  if (!['Primeira escola','Pública','Particular'].includes(data.Rede) || (data.Rede!=='Primeira escola'&&!data.Escola)) return;
- if (data.Segmento==='Educação Infantil' ? !['Maternal','Pré I','Pré II'].includes(data.Série) : data.Segmento!=='Ensino Fundamental'|| !/^[1-9]º ano$/.test(data.Série)) return;
+ if (data.Segmento==='Educação Infantil' ? !['Maternal','Maternal II','Pré I','Pré II'].includes(data.Série) : data.Segmento!=='Ensino Fundamental'|| !/^[1-9]º ano$/.test(data.Série)) return;
  return {Protocolo:'LS27-'+randomBytes(6).toString('hex').toUpperCase(),Data:date(),...data,Prova:'Presencial',Consentimento:true,ConfirmadoEm:null};
 }
 async function read(){
