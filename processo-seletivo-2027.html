@@ -39,7 +39,7 @@ textarea{height:260px;resize:vertical;font-size:14px}
 <form method="post" autocomplete="off">
 <section><h2>Qual o segmento pretendido?</h2><div id="segments"></div></section>
 <section hidden><h2>Qual a série pretendida?</h2><div id="grades"></div></section>
-<section hidden><h2>Qual o turno de preferência?</h2><p>A equipe confirmará a disponibilidade na unidade Belém – Centro e o formato da avaliação.</p><div id="shifts"></div></section>
+<section hidden><h2>Qual o turno de preferência?</h2><p><strong>A prova será exclusivamente presencial.</strong> A equipe confirmará a disponibilidade do turno na unidade Belém – Centro.</p><div id="shifts"></div></section>
 <section hidden><h2>Dados do aluno</h2>
 <label>Nome completo do aluno<input name="Aluno" maxlength="100" required></label>
 <label>Data de nascimento<input type="date" name="Nascimento" required></label>
@@ -126,7 +126,7 @@ form.onsubmit=e=>{
   if(!el.reportValidity())return;
  }
  if(index===4){
-  const lines=['Processo Seletivo 2027 • Legacy School Belém – Centro'];
+  const lines=['Processo Seletivo 2027 • Legacy School Belém – Centro','Prova: exclusivamente presencial'];
   for(const [k,v] of Object.entries(choices))lines.push(k+': '+v);
   for(const el of form.querySelectorAll('[name]')){
    if(!el.value.trim()||el.parentElement.hidden)continue;
