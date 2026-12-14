@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#f3f5fa;color:#262853;font:16px/1.5 Arial;margin:0}header{background:#262853;color:white;padding:26px 5%}strong{color:#ffd800;letter-spacing:2px;font-size:13px}h1{margin:6px 0;font-size:28px}main{margin:28px 5%}button,input,select,a{font:inherit;font-size:15px;color:inherit;padding:11px;border:1px solid #ccd1df;border-radius:8px;background:white;max-width:100%}a,button{cursor:pointer;font-weight:bold;text-decoration:none}a,button.primary{background:#ffd800;border:none;display:inline-block}.tools{display:flex;flex-wrap:wrap;gap:10px}.table{overflow:auto;background:white;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px;text-align:left;border-bottom:1px solid #ddd;white-space:nowrap}th{background:#e2e6f4}td button{margin-left:8px}#msg{color:#922b21}small{display:block;color:#58607a}
 </style>
-<header><strong>LEGACY SCHOOL • BELÉM</strong><h1>Inscritos no Processo Seletivo 2027</h1></header>
+<header><strong>LEGACY SCHOOL • BELÉM</strong><h1>Inscritos no Processo Seletivo 2027</h1><span>Prova presencial em 06/01/2027</span></header>
 <main><form><label>Senha da equipe <input type="password" autocomplete="current-password" required></label> <button class="primary">Entrar</button></form>
 <p id="msg" role="status"></p><section hidden>
 <div class="tools"><input type="search" aria-label="Buscar inscritos" placeholder="Aluno, telefone ou protocolo"><select aria-label="Confirmação"><option>Todos</option><option>Pendentes</option><option>Enviadas</option></select><button id="refresh">Atualizar</button><button id="csv">Exportar CSV</button><button id="exit">Sair</button></div>
@@ -29,7 +29,7 @@ function render(){
  $('tbody').replaceChildren();
  for(const r of visible){
   const tr=$('tbody').insertRow(),td=tr.insertCell(),a=document.createElement('a'),b=document.createElement('button');
-  const message='Olá! A Legacy School Belém – Centro confirma sua inscrição no Processo Seletivo 2027. Protocolo '+r.Protocolo+'. A prova será exclusivamente presencial. Nossa equipe informará os próximos passos. Esta confirmação não garante a matrícula.';
+  const message='Olá! A Legacy School Belém – Centro confirma sua inscrição no Processo Seletivo 2027. Protocolo '+r.Protocolo+'. A prova será exclusivamente presencial no dia 06/01/2027. Nossa equipe informará os próximos passos. Esta confirmação não garante a matrícula.';
   a.href='https://wa.me/55'+r.WhatsApp+'?text='+encodeURIComponent(message);a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.ConfirmadoEm?'Reabrir WhatsApp':'Abrir WhatsApp';
   b.textContent=r.ConfirmadoEm?'Desfazer envio registrado':'Marcar como enviada';
   b.onclick=async()=>{b.disabled=true;try{await call('mark',{protocol:r.Protocolo,sent:!r.ConfirmadoEm});await refresh()}catch(e){$('#msg').textContent=e.message}finally{b.disabled=false}};

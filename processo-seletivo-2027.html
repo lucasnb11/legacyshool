@@ -39,7 +39,7 @@ textarea{height:260px;resize:vertical;font-size:14px}
 <form method="post" autocomplete="off">
 <section><h2>Qual o segmento pretendido?</h2><div id="segments"></div></section>
 <section hidden><h2>Qual a série pretendida?</h2><div id="grades"></div></section>
-<section hidden><h2>Qual o turno de preferência?</h2><p><strong>A prova será exclusivamente presencial.</strong> A equipe confirmará a disponibilidade do turno na unidade Belém – Centro.</p><div id="shifts"></div></section>
+<section hidden><h2>Qual o turno de preferência?</h2><p><strong>A prova será exclusivamente presencial no dia 06/01/2027.</strong> A equipe confirmará a disponibilidade do turno na unidade Belém – Centro.</p><div id="shifts"></div></section>
 <section hidden><h2>Dados do aluno</h2>
 <label>Nome completo do aluno<input name="Aluno" maxlength="100" required></label>
 <label>Data de nascimento<input type="date" name="Nascimento" required></label>
@@ -123,7 +123,7 @@ form.onsubmit=e=>{
   if(!el.reportValidity())return;
  }
  if(index===4){
-  const lines=['Processo Seletivo 2027 • Legacy School Belém – Centro','Prova: exclusivamente presencial'];
+  const lines=['Processo Seletivo 2027 • Legacy School Belém – Centro','Prova: 06/01/2027 • exclusivamente presencial'];
   for(const [k,v] of Object.entries(choices))lines.push(k+': '+v);
   for(const el of form.querySelectorAll('[name]')){
    if(!el.value.trim()||el.parentElement.hidden)continue;
@@ -146,7 +146,7 @@ $('#register').onclick=async()=>{
   if(!response.ok)throw Error(response.status===422?'Confira os dados, incluindo o WhatsApp com DDD.':'');
   const {protocol}=await response.json();
   if(!protocol)throw Error();
-  $('article').innerHTML='<small>LEGACY SCHOOL • BELÉM</small><h1>Inscrição registrada</h1><h2></h2><p>Guarde seu protocolo. Nossa equipe enviará a confirmação pelo WhatsApp informado. A prova será presencial e a inscrição não garante matrícula.</p><a class="send" href="https://wa.me/5591984189183" rel="noreferrer" target="_blank">Falar com a equipe</a><a class="back" href="/processo-seletivo-2027">Inscrever outro aluno</a>';
+  $('article').innerHTML='<small>LEGACY SCHOOL • BELÉM</small><h1>Inscrição registrada</h1><h2></h2><p>Guarde seu protocolo. Nossa equipe enviará a confirmação pelo WhatsApp informado. A prova será presencial no dia 06/01/2027 e a inscrição não garante matrícula.</p><a class="send" href="https://wa.me/5591984189183" rel="noreferrer" target="_blank">Falar com a equipe</a><a class="back" href="/processo-seletivo-2027">Inscrever outro aluno</a>';
   $('h2').textContent='Protocolo '+protocol;window.scrollTo(0,0);
  }catch(e){
   $('#status').textContent=e.message.startsWith('Confira')?e.message:'Não foi possível confirmar o registro. Tente novamente.';
