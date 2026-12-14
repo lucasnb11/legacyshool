@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Processo Seletivo 2027 | Legacy School Belém</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#262853 265px,#f2f5f8 265px);min-height:100vh;color:#262853;font:16px/1.5 Arial,sans-serif}
+main{max-width:690px;margin:auto;padding:28px 16px 56px}
+header{display:flex;align-items:center;justify-content:space-between;color:white;gap:12px;margin-bottom:24px}
+img{display:block;background:white;padding:10px;border-radius:12px;width:132px}
+a{color:inherit}
+article{background:white;padding:clamp(20px,5vw,44px);border-radius:24px;box-shadow:0 16px 40px #17245112}
+small{font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:10px 0 20px;letter-spacing:-.8px}
+h2{line-height:1.2;margin:24px 0 18px}
+progress{width:100%;height:9px;accent-color:#fea92d;display:block;margin-top:8px}
+button,input,select,textarea,.send{font:inherit;padding:14px;border:1px solid #cbd3df;color:inherit;background:white;border-radius:12px;width:100%;min-width:0}
+button,.send{font-weight:bold;cursor:pointer;margin-top:10px;text-align:left;display:flex;align-items:center;justify-content:space-between;text-decoration:none}
+button:hover,button[aria-pressed=true]{background:#fff8d1;border-color:#e8b014}
+button:focus-visible,input:focus,select:focus,a:focus-visible{outline:3px solid #387dba;outline-offset:2px}
+.primary,.send{background:#ffd800;border:none;margin-top:22px;justify-content:center}
+.back{border:none;width:auto;padding:8px 0;font-size:15px}
+label{display:block;margin:16px 0;font-weight:bold;font-size:15px}
+input,select,textarea{display:block;margin-top:6px;font-size:16px;font-weight:normal}
+input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle}
+p,summary{font-size:15px;color:#42546f}
+summary{cursor:pointer}
+textarea{height:260px;resize:vertical;font-size:14px}
+[hidden]{display:none}
+</style>
+<main>
+<header><a href="/"><img src="/assets/logo.svg" alt="Legacy School"></a><a href="/#seletivo">Voltar ao site</a></header>
+<article>
+<small>BELÉM • CENTRO</small>
+<h1>Processo Seletivo 2027</h1>
+<div id="count"></div><progress max="6" value="1" aria-label="Progresso"></progress>
+<form method="post" autocomplete="off">
+<section><h2>Qual o segmento pretendido?</h2><div id="segments"></div></section>
+<section hidden><h2>Qual a série pretendida?</h2><div id="grades"></div></section>
+<section hidden><h2>Qual o turno de preferência?</h2><p>A equipe confirmará a disponibilidade na unidade Belém – Centro e o formato da avaliação.</p><div id="shifts"></div></section>
+<section hidden><h2>Dados do aluno</h2>
+<label>Nome completo do aluno<input name="Aluno" maxlength="100" required></label>
+<label>Data de nascimento<input type="date" name="Nascimento" required></label>
+<label>Tipo de escola atual<select name="Rede" required><option value="">Selecione</option><option>Pública</option><option>Particular</option><option>Primeira escola</option></select></label>
+<label hidden>Nome da escola<input name="Escola" maxlength="120" disabled></label>
+<button class="primary">Continuar →</button></section>
+<section hidden><h2>Dados do responsável</h2>
+<label>Nome completo do responsável<input name="Responsável" autocomplete="name" required maxlength="100"></label>
+<label>Telefone ou WhatsApp com DDD<input type="tel" autocomplete="tel-national" name="WhatsApp" placeholder="(91) 99999-9999" required maxlength="20"></label>
+<label>E-mail<input type="email" name="E-mail" autocomplete="email" required maxlength="120"></label>
+<label>Estado<select name="Estado" required><option value="">Selecione</option></select></label>
+<label>Cidade<input name="Cidade" required maxlength="80"></label>
+<label>Como soube do processo seletivo?<select name="Origem" required><option value="">Selecione</option><option>Redes sociais</option><option>Indicação</option><option>Google</option><option>Igreja parceira</option><option>Pará Negócios</option><option>Outdoor</option><option>Televisão</option><option>Rádio</option><option>Outro</option></select></label>
+<details><summary>Informações opcionais sobre profissão e orçamento</summary>
+<label>Profissão<input name="Profissão" maxlength="80"></label>
+<label>Renda mensal<select name="Renda"><option value="">Prefiro não informar</option><option>Até R$ 3.000</option><option>Acima de R$ 3.000 até R$ 6.000</option><option>Acima de R$ 6.000 até R$ 9.000</option><option>Acima de R$ 9.000</option></select></label>
+<label>Investimento mensal pretendido<select name="Investimento"><option value="">Prefiro não informar</option><option>Até R$ 800</option><option>R$ 801 a R$ 1.000</option><option>R$ 1.001 a R$ 1.500</option><option>R$ 1.501 a R$ 2.000</option><option>Acima de R$ 2.000</option></select></label></details>
+<button class="primary">Revisar inscrição →</button></section>
+<section hidden><h2>Confira a inscrição</h2>
+<textarea readonly aria-label="Resumo da inscrição"></textarea>
+<p>Os dados ficam nesta página até você compartilhá-los. A Legacy School Belém usará as informações para atender sua família no processo seletivo de 2027.</p>
+<label><input type="checkbox" id="consent"> Sou responsável pelo aluno e autorizo o uso desses dados para a inscrição e o contato da escola.</label>
+<div id="actions" hidden>
+<p>Copie o resumo, abra a conversa com a escola, cole e envie. A inscrição depende do envio da mensagem e da confirmação da equipe.</p>
+<button type="button" id="copy">1. Copiar inscrição</button>
+<div role="status" id="status"></div>
+<a class="send" href="https://wa.me/5591984189183" target="_blank" rel="noopener noreferrer">2. Abrir WhatsApp da Legacy ↗</a>
+</div></section>
+<button type="button" class="back" hidden>← Voltar</button>
+</form></article></main>
+<script>
+const $=s=>document.querySelector(s), form=$('form'), fields=form.elements;
+const pages=[...form.querySelectorAll('section')], choices={};
+let index=0;
+function show(i){
+ index=i;
+ pages.forEach((page,j)=>{page.hidden=i!==j;page.querySelectorAll('input,select').forEach(el=>el.disabled=i!==j)});
+ school();
+ $('.back').hidden=!i;
+ $('#count').textContent='Etapa '+(i+1)+' de '+pages.length;
+ $('progress').value=i+1;
+ $('#consent').checked=false;
+ $('#actions').hidden=true;
+ $('#status').textContent='';
+ const title=pages[i].querySelector('h2');
+ title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function options(selector,key,list){
+ const box=$(selector);box.replaceChildren();
+ for(const value of list){
+  const b=document.createElement('button');b.type='button';b.textContent=value+'  →';
+  b.setAttribute('aria-pressed',choices[key]===value);
+  b.onclick=()=>{
+   if(key==='Segmento'){
+    if(choices[key]!==value)delete choices['Série'];
+    options('#grades','Série',value==='Educação Infantil'?['Maternal','Pré I','Pré II']:Array.from({length:9},(_,i)=>(i+1)+'º ano'));
+   }
+   choices[key]=value;
+   for(const item of box.children)item.setAttribute('aria-pressed',item===b);
+   show(index+1);
+  };
+  box.append(b);
+ }
+}
+options('#segments','Segmento',['Educação Infantil','Ensino Fundamental']);
+options('#shifts','Turno',['Manhã','Tarde','Sem preferência']);
+for(const state of 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '))fields.Estado.add(new Option(state,state));
+fields.Nascimento.max=new Date().toISOString().slice(0,10);
+function school(){
+ const active=index===3 && ['Pública','Particular'].includes(fields.Rede.value);
+ fields.Escola.parentElement.hidden=!active;fields.Escola.disabled=!active;fields.Escola.required=active;
+}
+fields.Rede.onchange=school;
+$('.back').onclick=()=>show(index-1);
+form.oninput=e=>e.target.setCustomValidity('');
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(index!==3 && index!==4)return;
+ for(const el of pages[index].querySelectorAll('input:enabled')){
+  const v=el.value.trim();
+  if(el.required&&!v)el.setCustomValidity('Preencha este campo.');
+  else if(['Aluno','Responsável'].includes(el.name)&&v.split(/\s+/).length<2)el.setCustomValidity('Digite nome e sobrenome.');
+  else if(el.type==='tel'&&(!/^[+\d ()-]+$/.test(v)||! /^(55)?[1-9]\d{9,10}$/.test(v.replace(/\D/g,''))))el.setCustomValidity('Confira o telefone com DDD.');
+  if(!el.reportValidity())return;
+ }
+ if(index===4){
+  const lines=['Processo Seletivo 2027 • Legacy School Belém – Centro'];
+  for(const [k,v] of Object.entries(choices))lines.push(k+': '+v);
+  for(const el of form.querySelectorAll('[name]')){
+   if(!el.value.trim()||el.parentElement.hidden)continue;
+   lines.push(el.name+': '+(el.type==='date'?el.value.split('-').reverse().join('/'):el.value.trim()));
+  }
+  $('textarea').value=lines.join('\n');
+ }
+ show(index+1);
+};
+$('#consent').onchange=e=>$('#actions').hidden=!e.target.checked;
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('textarea').value);$('#status').textContent='Resumo copiado. Cole e envie na conversa.'}
+ catch{$('textarea').select();$('#status').textContent='Use a opção Copiar do seu dispositivo.'}
+};
+show(0);
+</script></html>
