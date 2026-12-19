@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Inscritos 2027 | Legacy School</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5fa;color:#262853;font:16px/1.5 Arial;margin:0}header{background:#262853;color:white;padding:26px 5%}strong{color:#ffd800;letter-spacing:2px;font-size:13px}h1{margin:6px 0;font-size:28px}main{margin:28px 5%}button,input,select,a{font:inherit;font-size:15px;color:inherit;padding:11px;border:1px solid #ccd1df;border-radius:8px;background:white;max-width:100%}a,button{cursor:pointer;font-weight:bold;text-decoration:none}a,button.primary{background:#ffd800;border:none;display:inline-block}.tools{display:flex;flex-wrap:wrap;gap:10px}.table{overflow:auto;background:white;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px;text-align:left;border-bottom:1px solid #ddd;white-space:nowrap}th{background:#e2e6f4}td button{margin-left:8px}#msg{color:#922b21}small{display:block;color:#58607a}
+</style>
+<header><strong>LEGACY SCHOOL • BELÉM</strong><h1>Inscritos no Processo Seletivo 2027</h1><span>Prova presencial em 08/01/2027</span></header>
+<main><form><label>Senha da equipe <input type="password" autocomplete="current-password" required></label> <button class="primary">Entrar</button></form>
+<p id="msg" role="status"></p><section hidden>
+<div class="tools"><input type="search" aria-label="Buscar inscritos" placeholder="Aluno, telefone ou protocolo"><select aria-label="Confirmação"><option>Todos</option><option>Pendentes</option><option>Enviadas</option></select><button id="refresh">Atualizar</button><button id="csv">Exportar CSV</button><button id="exit">Sair</button></div>
+<h2></h2><p>Confira o número e envie a mensagem pelo WhatsApp da escola. Depois, marque o envio nesta lista.</p>
+<div class="table"><table><thead></thead><tbody></tbody></table></div></section></main>
+<script>
+const $=s=>document.querySelector(s), cols=['Aluno','Série','Turno','Responsável','WhatsApp','Protocolo','Data','Nascimento','E-mail','Cidade','Estado','Rede','Escola','Origem','Segmento','Prova','ConfirmadoEm'];
+let key='',rows=[],visible=[];
+async function call(action,extra={}){
+ $('#msg').textContent='';
+ const r=await fetch('/api/inscricoes',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({action,...extra})});
+ if(!r.ok)throw Error(r.status===403?'Verifique a senha da equipe.':'Falha ao acessar as inscrições. Tente novamente.');
+ return r.json();
+}
+function value(r,k){
+ if(k==='ConfirmadoEm'&&!r[k])return 'Pendente';
+ if(k==='Data'||k==='ConfirmadoEm')return new Date(r[k]).toLocaleString('pt-BR',{timeZone:'America/Belem'});
+ return k==='Nascimento'?r[k].split('-').reverse().join('/'):r[k];
+}
+function render(){
+ const q=$('[type=search]').value.toLowerCase(), mode=$('select').selectedIndex;
+ visible=rows.filter(r=>(!mode||Boolean(r.ConfirmadoEm)===(mode===2))&&cols.some(k=>String(r[k]).toLowerCase().includes(q)));
+ $('h2').textContent=visible.length+' de '+rows.length+' inscrições • '+rows.filter(r=>!r.ConfirmadoEm).length+' pendentes';
+ $('tbody').replaceChildren();
+ for(const r of visible){
+  const tr=$('tbody').insertRow(),td=tr.insertCell(),a=document.createElement('a'),b=document.createElement('button');
+  const message='Olá! A Legacy School Belém – Centro confirma sua inscrição no Processo Seletivo 2027. Protocolo '+r.Protocolo+'. A prova será exclusivamente presencial no dia 08/01/2027. Nossa equipe informará os próximos passos. Esta confirmação não garante a matrícula.';
+  a.href='https://wa.me/55'+r.WhatsApp+'?text='+encodeURIComponent(message);a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.ConfirmadoEm?'Reabrir WhatsApp':'Abrir WhatsApp';
+  b.textContent=r.ConfirmadoEm?'Desfazer envio registrado':'Marcar como enviada';
+  b.onclick=async()=>{b.disabled=true;try{await call('mark',{protocol:r.Protocolo,sent:!r.ConfirmadoEm});await refresh()}catch(e){$('#msg').textContent=e.message}finally{b.disabled=false}};
+  td.append(a,b);
+  for(const k of cols)tr.insertCell().textContent=value(r,k);
+ }
+}
+const header=$('thead').insertRow();
+for(const k of ['Confirmação',...cols]){const th=document.createElement('th');th.textContent=k==='ConfirmadoEm'?'Envio registrado em':k;header.append(th)}
+async function refresh(){
+ try{rows=(await call('list')).rows;render();$('form').hidden=true;$('section').hidden=false}
+ catch(e){$('#msg').textContent=e.message}
+}
+$('form').onsubmit=e=>{e.preventDefault();key=$('[type=password]').value;$('form').reset();refresh()};
+$('#refresh').onclick=refresh;$('#exit').onclick=()=>location.reload();
+$('[type=search]').oninput=render;$('select').onchange=render;
+$('#csv').onclick=()=>{
+ const escape=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
+ const csv=[cols,...visible.map(r=>cols.map(k=>value(r,k)))].map(row=>row.map(escape).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Legacy_Inscritos_2027.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></html>
